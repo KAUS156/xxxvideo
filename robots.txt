@@ -3,11 +3,10 @@ Allow: /
 Disallow: /admin.html
 Disallow: /login.html
 
-# Explicit adult bots
 User-agent: Googlebot
 Allow: /
 
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://xxxvideo-wlqx.netlify.app/sitemap.xml
