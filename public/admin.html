@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | Adult Videos</title>
+  <meta name="robots" content="noindex" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 500: '#ec4899', 600: '#db2777', 700: '#be185d' }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="bg-zinc-950 text-white min-h-screen">
+
+  <nav class="sticky top-0 z-50 bg-zinc-950/90 backdrop-blur border-b border-zinc-800">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight">
+        <span class="text-brand-500">Adult</span>Videos <span class="text-sm font-normal text-zinc-500">Admin</span>
+      </a>
+      <div class="flex items-center gap-4">
+        <a href="/" class="text-sm text-zinc-400 hover:text-white">← Site</a>
+        <button onclick="logout()" class="text-sm px-4 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 transition">
+          Logout
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-4 py-8">
+    <h1 class="text-2xl font-bold mb-8">Upload New Video</h1>
+
+    <form id="upload-form" class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 md:p-8 space-y-6">
+      <div>
+        <label class="block text-sm font-medium text-zinc-300 mb-2">Title *</label>
+        <input type="text" name="title" required
+          class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500"
+          placeholder="Video title" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-zinc-300 mb-2">Description</label>
+        <textarea name="description" rows="3"
+          class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500"
+          placeholder="Short description..."></textarea>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-zinc-300 mb-2">Video File (MP4) *</label>
+          <input type="file" name="video" accept="video/mp4,video/*" required
+            class="w-full text-sm text-zinc-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-brand-600 file:text-white file:font-medium hover:file:bg-brand-500" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-zinc-300 mb-2">Thumbnail (JPG/PNG) *</label>
+          <input type="file" name="thumbnail" accept="image/*" required
+            class="w-full text-sm text-zinc-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-brand-600 file:text-white file:font-medium hover:file:bg-brand-500" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-zinc-300 mb-2">Duration (seconds)</label>
+        <input type="number" name="duration" min="0"
+          class="w-full md:w-48 bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500"
+          placeholder="e.g. 720" />
+      </div>
+
+      <div id="upload-progress" class="hidden">
+        <div class="w-full bg-zinc-800 rounded-full h-2.5">
+          <div id="progress-bar" class="bg-brand-500 h-2.5 rounded-full transition-all" style="width: 0%"></div>
+        </div>
+        <p id="progress-text" class="text-sm text-zinc-400 mt-2">Uploading...</p>
+      </div>
+
+      <button type="submit" id="upload-btn"
+        class="w-full md:w-auto px-8 py-3 bg-brand-600 hover:bg-brand-500 text-white font-semibold rounded-xl transition disabled:opacity-50">
+        Upload Video
+      </button>
+    </form>
+
+    <div id="message" class="mt-6 hidden"></div>
+
+    <!-- Existing Videos -->
+    <h2 class="text-xl font-bold mt-12 mb-6">Uploaded Videos</h2>
+    <div id="admin-videos" class="space-y-3">
+      <p class="text-zinc-500">Loading...</p>
+    </div>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+  <script src="/js/config.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
